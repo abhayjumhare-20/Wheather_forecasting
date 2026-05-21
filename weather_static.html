@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet (map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <title>Weather Dashboard</title>
+</head>
+<body>
+    <main>
+        <!-- Left Panel -->
+        <section class="left-panel">
+            <div class="city-name" id="location">--</div>
+            <form id="weatherForm">
+                <div class="search-container">
+                    <input
+                        type="text"
+                        name="city"
+                        class="geo-input"
+                        placeholder="Search city..."
+                        id="cityInput" />
+                    <button type="submit" class="search-button">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="current-temp" id="currentTemp">--°</div>
+            <div class="feels-like" id="feelsLike">Feels like --°</div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="humidity">--</span>
+                    <div class="stat-label">Humidity</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="clouds">--</span>
+                    <div class="stat-label">Clouds</div>
+                </div>
+            </div>
+
+            <!-- Map + Coordinates -->
+            <div class="geo-panel">
+                <div class="geo-title">Map & Coordinates</div>
+                <div class="coords">
+                    <div class="coord-item">
+                        <div class="coord-label">Latitude</div>
+                        <div class="coord-value" id="latitude">--</div>
+                    </div>
+                    <div class="coord-item">
+                        <div class="coord-label">Longitude</div>
+                        <div class="coord-value" id="longitude">--</div>
+                    </div>
+                </div>
+                <div class="map-wrap">
+                    <div id="map" class="map"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel -->
+        <section class="right-panel">
+            <div class="weather-condition" id="description">--</div>
+            <div class="date-time" id="dateTime">--</div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <div class="detail-label">Wind Speed</div>
+                    <div class="detail-value" id="wind">-- km/h</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Pressure</div>
+                    <div class="detail-value" id="pressure">-- hPa</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Visibility</div>
+                    <div class="detail-value" id="visibility">-- km</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Min/Max Temp</div>
+                    <div class="detail-value" id="minMax">--/--°</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Rain Tomorrow</div>
+                    <div class="detail-value" id="rainPrediction">--</div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="dashboard-title">Weather Insights</div>
+
+                <div class="insight-grid">
+                    <div class="insight-card">
+                        <div class="insight-label">Forecast Avg Humidity</div>
+                        <div class="insight-value" id="avgHumidity">--%</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-label">Forecast Max Temp</div>
+                        <div class="insight-value" id="maxTemp">--°</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-label">Forecast Min Temp</div>
+                        <div class="insight-value" id="minTemp">--°</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-label">Rainy Hours (in next ~8)</div>
+                        <div class="insight-value" id="rainyHours">--</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-title">Temperature Trend (Next Hours)</div>
+                        <canvas id="tempChart" height="120"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Humidity Level</div>
+                        <canvas id="humidityChart" height="120"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Wind Speed</div>
+                        <canvas id="windChart" height="120"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Pressure Trend</div>
+                        <canvas id="pressureChart" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hourly-forecast">
+                <div class="forecast-title">Hourly Forecast</div>
+                <div class="forecast-list" id="forecastList">
+                    <!-- Forecast cards will be populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
